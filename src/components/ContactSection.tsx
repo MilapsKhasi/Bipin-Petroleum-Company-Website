@@ -1,6 +1,7 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 import { COMPANY_INFO, CONTACT_IMAGE, PRODUCT_CATALOG } from '../data/siteData';
+import { useAuth } from '../context/AuthContext';
 import { SafeImage } from './SafeImage';
 
 interface ContactSectionProps {
@@ -34,6 +35,7 @@ const INITIAL_FORM: InquiryFormData = {
 };
 
 export function ContactSection({ prefilledProduct }: ContactSectionProps) {
+  const { user } = useAuth();
   const [formData, setFormData] = useState<InquiryFormData>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedRecord, setSubmittedRecord] = useState<InquiryFormData | null>(null);
@@ -47,6 +49,24 @@ export function ContactSection({ prefilledProduct }: ContactSectionProps) {
       setSubmittedRecord(null);
     }
   }, [prefilledProduct]);
+
+  useEffect(() => {
+    if (!user) return;
+    const metadata = user.user_metadata as
+      | { full_name?: string; company_name?: string }
+      | undefined;
+
+    setFormData((prev) => ({
+      ...prev,
+      name:
+        prev.name ||
+        (typeof metadata?.full_name === 'string' ? metadata.full_name : ''),
+      company:
+        prev.company ||
+        (typeof metadata?.company_name === 'string' ? metadata.company_name : ''),
+      email: prev.email || user.email || '',
+    }));
+  }, [user]);
 
   const validate = (data: InquiryFormData): FormErrors => {
     const nextErrors: FormErrors = {};

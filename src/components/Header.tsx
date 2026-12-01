@@ -1,20 +1,46 @@
-import { useState, useEffect } from 'react';
-import { Mail, Phone, MapPin, Menu, X } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Menu,
+  X,
+  User,
+  LogOut,
+  ChevronDown,
+  Settings,
+} from 'lucide-react';
 import { COMPANY_INFO, NAV_ITEMS } from '../data/siteData';
+import { useAuth } from '../context/AuthContext';
+import type { AuthModalMode } from './AuthModal';
 import { BrandMark } from './BrandMark';
 
 interface HeaderProps {
   activeSection: string;
   onRequestQuote: () => void;
+  onOpenAuth: (mode: AuthModalMode) => void;
   onMobileMenuChange?: (isOpen: boolean) => void;
 }
 
 export function Header({
   activeSection,
   onRequestQuote,
+  onOpenAuth,
   onMobileMenuChange,
 }: HeaderProps) {
+  const { user, loading: authLoading, signOut } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const accountMenuRef = useRef<HTMLDivElement | null>(null);
+
+  const userMetadata = user?.user_metadata as
+    | { full_name?: string; company_name?: string }
+    | undefined;
+  const displayName =
+    (typeof userMetadata?.full_name === 'string' && userMetadata.full_name.trim()) ||
+    user?.email?.split('@')[0] ||
+    'Account';
+  const userInitial = displayName.charAt(0).toUpperCase();
 
   const closeMobileMenu = () => {
     document.body.style.overflow = '';
@@ -24,6 +50,32 @@ export function Header({
   useEffect(() => {
     onMobileMenuChange?.(mobileMenuOpen);
   }, [mobileMenuOpen, onMobileMenuChange]);
+
+  useEffect(() => {
+    if (!accountMenuOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        accountMenuRef.current &&
+        !accountMenuRef.current.contains(event.target as Node)
+      ) {
+        setAccountMenuOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setAccountMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [accountMenuOpen]);
 
   useEffect(() => {
     if (!mobileMenuOpen) {
@@ -59,6 +111,12 @@ export function Header({
 
   const handleNavClick = () => {
     closeMobileMenu();
+  };
+
+  const handleSignOut = async () => {
+    setAccountMenuOpen(false);
+    closeMobileMenu();
+    await signOut();
   };
 
   return (
@@ -103,10 +161,7 @@ export function Header({
                 <span>{COMPANY_INFO.phoneDisplay}</span>
               </a>
               <span className="hidden lg:inline text-[#B5925E]" aria-hidden="true">|</span>
-              <span
-                className="hidden lg:inline-flex items-center gap-1.5 text-[#E8D9C0] whitespace-nowrap"
-                title="Placeholder until verified business address is confirmed"
-              >
+              <span className="hidden lg:inline-flex items-center gap-1.5 text-[#E8D9C0] whitespace-nowrap">
                 <MapPin className="w-3.5 h-3.5 text-[#DFC49B]" strokeWidth={1.6} aria-hidden="true" />
                 <span>{COMPANY_INFO.locationPlaceholder}</span>
               </span>
@@ -128,7 +183,7 @@ export function Header({
             mobileMenuOpen ? 'bg-white' : 'bg-white/98 backdrop-blur-[2px]'
           }`}
         >
-          <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
+          <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4 lg:gap-6">
             {/* Primary Operating Brand & Parent Association */}
             <a
               href="#home"
@@ -165,7 +220,7 @@ export function Header({
             {/* Primary Single-Line Navigation */}
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-2"
+              className="hidden lg:flex items-center gap-1.5"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
@@ -174,7 +229,7 @@ export function Header({
                     key={item.id}
                     href={item.href}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`relative px-3.5 py-2 text-[14px] rounded-[4px] whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                    className={`relative px-3 py-2 text-[14px] rounded-[4px] whitespace-nowrap shrink-0 transition-colors duration-150 ${
                       isActive
                         ? 'bg-[#F6F1E8] text-[#845F2B] font-semibold'
                         : 'text-[#3A3631] font-medium hover:text-[#845F2B] hover:bg-[#FAF7F1]'
@@ -192,8 +247,85 @@ export function Header({
               })}
             </nav>
 
-            {/* Primary Action & Mobile Drawer Trigger */}
-            <div className="flex items-center gap-3 shrink-0">
+            {/* Primary Actions: Account / Sign In, Request a Quote & Mobile Drawer Trigger */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              {/* Desktop Account / Sign In Control */}
+              {!authLoading &&
+                (user ? (
+                  <div ref={accountMenuRef} className="relative hidden sm:block">
+                    <button
+                      type="button"
+                      onClick={() => setAccountMenuOpen((prev) => !prev)}
+                      aria-expanded={accountMenuOpen}
+                      aria-haspopup="menu"
+                      className="inline-flex items-center gap-2 px-3 py-2 text-[13.5px] font-medium text-[#1A1815] bg-[#FAF8F4] hover:bg-[#F3ECE0] border border-[#E2D9CB] rounded-[6px] transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="w-6 h-6 rounded-full bg-[#845F2B] text-white text-[11.5px] font-semibold inline-flex items-center justify-center shrink-0"
+                      >
+                        {userInitial}
+                      </span>
+                      <span className="max-w-[110px] truncate">{displayName}</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 text-[#6E685F] transition-transform duration-150 ${
+                          accountMenuOpen ? 'rotate-180' : ''
+                        }`}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {accountMenuOpen && (
+                      <div
+                        role="menu"
+                        className="absolute right-0 mt-2 w-60 bg-white border border-[#DED5C7] rounded-[8px] shadow-[0_14px_34px_rgba(22,20,17,0.16)] py-1.5 z-50"
+                      >
+                        <div className="px-3.5 py-2.5 border-b border-[#EFE9DF]">
+                          <p className="text-[13px] font-semibold text-[#161513] truncate">
+                            {displayName}
+                          </p>
+                          <p className="text-[12px] text-[#6E685F] truncate">
+                            {user.email}
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setAccountMenuOpen(false);
+                            onOpenAuth('account');
+                          }}
+                          className="w-full px-3.5 py-2.5 text-left text-[13.5px] text-[#2A2723] hover:bg-[#FAF7F1] hover:text-[#845F2B] flex items-center gap-2.5 transition-colors cursor-pointer"
+                        >
+                          <Settings className="w-4 h-4 text-[#845F2B]" strokeWidth={1.65} aria-hidden="true" />
+                          <span>Account Settings</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={handleSignOut}
+                          className="w-full px-3.5 py-2.5 text-left text-[13.5px] text-[#2A2723] hover:bg-[#FAF7F1] hover:text-[#845F2B] flex items-center gap-2.5 transition-colors border-t border-[#F2ECE2] cursor-pointer"
+                        >
+                          <LogOut className="w-4 h-4 text-[#845F2B]" strokeWidth={1.65} aria-hidden="true" />
+                          <span>Sign Out</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onOpenAuth('signin')}
+                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-[13.5px] font-medium text-[#3A3631] hover:text-[#845F2B] hover:bg-[#FAF7F1] rounded-[6px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <User className="w-4 h-4 text-[#845F2B]" strokeWidth={1.75} aria-hidden="true" />
+                    <span>Sign In</span>
+                  </button>
+                ))}
+
               <button
                 type="button"
                 onClick={() => {
@@ -256,6 +388,60 @@ export function Header({
               </nav>
 
               <div className="pt-3 border-t border-[#E7E0D5] space-y-3">
+                {/* Mobile Client Account / Sign In Block */}
+                {!authLoading &&
+                  (user ? (
+                    <div className="p-3 rounded-[6px] bg-[#FAF8F4] border border-[#E7E0D5] space-y-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          aria-hidden="true"
+                          className="w-8 h-8 rounded-full bg-[#845F2B] text-white text-[12.5px] font-semibold inline-flex items-center justify-center shrink-0"
+                        >
+                          {userInitial}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-[13.5px] font-semibold text-[#161513] truncate">
+                            {displayName}
+                          </p>
+                          <p className="text-[12px] text-[#6E685F] truncate">
+                            {user.email}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            closeMobileMenu();
+                            onOpenAuth('account');
+                          }}
+                          className="py-2 px-3 text-[13px] font-medium text-[#1A1815] bg-white border border-[#D7CFC2] hover:border-[#845F2B] rounded-[5px] transition-colors cursor-pointer"
+                        >
+                          Account
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleSignOut}
+                          className="py-2 px-3 text-[13px] font-medium text-[#1A1815] bg-white border border-[#D7CFC2] hover:border-[#845F2B] rounded-[5px] transition-colors cursor-pointer"
+                        >
+                          Sign Out
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        closeMobileMenu();
+                        onOpenAuth('signin');
+                      }}
+                      className="w-full py-2.5 px-4 text-sm font-medium text-[#1A1815] bg-white hover:bg-[#FAF7F1] border border-[#845F2B] rounded-[6px] transition-colors duration-150 inline-flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <User className="w-4 h-4 text-[#845F2B]" strokeWidth={1.75} aria-hidden="true" />
+                      <span>Client Sign In</span>
+                    </button>
+                  ))}
+
                 <button
                   type="button"
                   onClick={() => {

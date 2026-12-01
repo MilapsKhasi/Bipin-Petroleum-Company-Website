@@ -8,13 +8,23 @@ import { ApplicationsSection } from './components/ApplicationsSection';
 import { QualitySection } from './components/QualitySection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { AuthModal, type AuthModalMode } from './components/AuthModal';
+import { useAuth } from './context/AuthContext';
 import { NAV_ITEMS, type ProductCategory } from './data/siteData';
 
 export default function App() {
+  const { isRecoveryMode } = useAuth();
   const [activeSection, setActiveSection] = useState<string>('home');
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('all');
   const [prefilledProduct, setPrefilledProduct] = useState<string>('');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const [authModalMode, setAuthModalMode] = useState<AuthModalMode | null>(null);
+
+  useEffect(() => {
+    if (isRecoveryMode) {
+      setAuthModalMode('recovery');
+    }
+  }, [isRecoveryMode]);
 
   useEffect(() => {
     const sectionIds = NAV_ITEMS.map((item) => item.id);
@@ -73,6 +83,8 @@ export default function App() {
     }
   };
 
+  const isBackgroundInert = isMobileMenuOpen || authModalMode !== null;
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1A1815]">
       <a
@@ -85,13 +97,14 @@ export default function App() {
       <Header
         activeSection={activeSection}
         onRequestQuote={() => scrollToContact()}
+        onOpenAuth={(mode) => setAuthModalMode(mode)}
         onMobileMenuChange={setIsMobileMenuOpen}
       />
 
       <div
-        inert={isMobileMenuOpen}
-        aria-hidden={isMobileMenuOpen || undefined}
-        className={`flex-1 flex flex-col ${isMobileMenuOpen ? 'pointer-events-none select-none' : ''}`}
+        inert={isBackgroundInert}
+        aria-hidden={isBackgroundInert || undefined}
+        className={`flex-1 flex flex-col ${isBackgroundInert ? 'pointer-events-none select-none' : ''}`}
       >
         <main id="main-content" className="flex-1">
           <HeroSection />
@@ -109,6 +122,12 @@ export default function App() {
 
         <Footer onSelectProductCategory={setSelectedCategory} />
       </div>
+
+      <AuthModal
+        mode={authModalMode}
+        onChangeMode={(nextMode) => setAuthModalMode(nextMode)}
+        onClose={() => setAuthModalMode(null)}
+      />
     </div>
   );
 }
