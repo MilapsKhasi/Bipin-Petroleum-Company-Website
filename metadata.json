@@ -1,0 +1,8 @@
+{
+  "name": "Bipin Petroleum Company",
+  "description": "Corporate website for Bipin Petroleum Company, a member of Mehta Group of Companies, specializing in industrial chemical solutions for brass polishing, buffing, and finishing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
