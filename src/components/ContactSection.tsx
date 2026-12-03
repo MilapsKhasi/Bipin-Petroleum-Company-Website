@@ -201,6 +201,20 @@ export function ContactSection({ prefilledProduct }: ContactSectionProps) {
               </div>
 
               <div className="py-4 grid grid-cols-3 gap-4">
+                <dt className="text-[12.5px] text-[#7A7368]">LinkedIn</dt>
+                <dd className="col-span-2">
+                  <a
+                    href={COMPANY_INFO.linkedinHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[#845F2B] hover:text-[#61441A] underline decoration-[#C7B69B] underline-offset-4 transition-colors"
+                  >
+                    Connect on LinkedIn
+                  </a>
+                </dd>
+              </div>
+
+              <div className="py-4 grid grid-cols-3 gap-4">
                 <dt className="text-[12.5px] text-[#7A7368]">Group</dt>
                 <dd className="col-span-2 text-[#1F1D1A]">{COMPANY_INFO.parentGroup}</dd>
               </div>
@@ -503,6 +517,58 @@ export function ContactSection({ prefilledProduct }: ContactSectionProps) {
                 </div>
               </form>
             )}
+
+            {/* Direct Social Profiles: WhatsApp & LinkedIn */}
+            <div className="mt-8 pt-6 border-t border-[#E4DDD0]">
+              <p className="text-[12.5px] font-medium text-[#7A7368]">
+                Connect Directly
+              </p>
+              <div className="mt-4 flex flex-wrap items-start gap-8 sm:gap-12">
+                <a
+                  href={COMPANY_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${COMPANY_INFO.whatsappProfileName} on WhatsApp`}
+                  className="group inline-flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#845F2B] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF8F4] rounded-[8px]"
+                >
+                  <span className="w-12 h-12 rounded-full bg-[#25D366] group-hover:bg-[#1EBE5A] text-white inline-flex items-center justify-center transition-all duration-150 group-hover:-translate-y-0.5">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="w-6 h-6 fill-current"
+                      aria-hidden="true"
+                    >
+                      <path d="M12.031 2C6.508 2 2.025 6.483 2.025 12.006c0 1.764.461 3.485 1.337 5.002L2 22l5.126-1.344a9.957 9.957 0 0 0 4.905 1.292h.004c5.522 0 10.005-4.484 10.005-10.006A9.963 9.963 0 0 0 19.11 4.89 9.947 9.947 0 0 0 12.031 2Zm5.822 14.128c-.246.693-1.43 1.324-1.976 1.404-.503.074-1.142.106-1.842-.116-.425-.135-.97-.314-1.667-.615-2.933-1.267-4.849-4.222-4.996-4.417-.147-.196-1.192-1.586-1.192-3.025 0-1.44.754-2.148 1.022-2.441.268-.293.585-.366.78-.366.195 0 .39.002.561.01.18.009.421-.068.659.503.244.585.83 2.025.903 2.172.073.146.122.317.024.512-.098.195-.147.317-.293.488-.146.17-.308.381-.44.512-.146.146-.299.305-.128.598.17.293.758 1.25 1.628 2.025 1.119.997 2.062 1.307 2.355 1.453.293.146.464.122.634-.073.171-.196.732-.854.927-1.147.195-.293.39-.244.659-.146.268.097 1.708.805 2 .951.293.147.488.22.561.342.073.122.073.708-.173 1.401Z" />
+                    </svg>
+                  </span>
+                  <span className="mt-2.5 text-[13.5px] font-medium text-[#1A1815] group-hover:text-[#845F2B] transition-colors">
+                    {COMPANY_INFO.whatsappProfileName}
+                  </span>
+                  <span className="text-[11.5px] text-[#7A7368]">WhatsApp</span>
+                </a>
+
+                <a
+                  href={COMPANY_INFO.linkedinHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${COMPANY_INFO.linkedinProfileName} on LinkedIn`}
+                  className="group inline-flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#845F2B] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF8F4] rounded-[8px]"
+                >
+                  <span className="w-12 h-12 rounded-full bg-[#0A66C2] group-hover:bg-[#0854A0] text-white inline-flex items-center justify-center transition-all duration-150 group-hover:-translate-y-0.5">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="w-[22px] h-[22px] fill-current"
+                      aria-hidden="true"
+                    >
+                      <path d="M6.94 8.5a1.56 1.56 0 1 1 0-3.12 1.56 1.56 0 0 1 0 3.12ZM5.5 9.85h2.88V19H5.5V9.85Zm4.66 0h2.76v1.25h.04c.38-.73 1.32-1.5 2.72-1.5 2.91 0 3.45 1.92 3.45 4.41V19h-2.88v-4.42c0-1.05-.02-2.41-1.47-2.41-1.47 0-1.7 1.15-1.7 2.33V19h-2.92V9.85Z" />
+                    </svg>
+                  </span>
+                  <span className="mt-2.5 text-[13.5px] font-medium text-[#1A1815] group-hover:text-[#845F2B] transition-colors">
+                    {COMPANY_INFO.linkedinProfileName}
+                  </span>
+                  <span className="text-[11.5px] text-[#7A7368]">LinkedIn</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -112,6 +112,16 @@ export function Footer({ onSelectProductCategory }: FooterProps) {
                   WhatsApp Inquiry
                 </a>
               </li>
+              <li>
+                <a
+                  href={COMPANY_INFO.linkedinHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#D8BA87] hover:text-[#FAF6EF] transition-colors"
+                >
+                  LinkedIn Profile
+                </a>
+              </li>
               <li className="text-[#C2BBB0] leading-[1.6] pt-1">
                 {COMPANY_INFO.address}
               </li>
