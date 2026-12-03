@@ -31,10 +31,6 @@ export function ApplicationsSection() {
                   className="w-full h-full object-cover rounded-[15px]"
                 />
               </div>
-              <figcaption className="mt-2.5 text-[12.5px] text-[#6E685F]">
-                Precision-finished brass rods, hexagonal nuts, turned valve bodies, bushings,
-                and satin-finished plates.
-              </figcaption>
             </figure>
           </div>
 
@@ -53,14 +49,9 @@ export function ApplicationsSection() {
 
             {finishingStage && (
               <div className="mt-7 pt-6 border-t border-[#DFD7C8]">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-[17px] font-semibold text-[#161513]">
-                    {finishingStage.title}
-                  </h3>
-                  <span className="text-[12px] font-medium text-[#845F2B]">
-                    {finishingStage.focusArea}
-                  </span>
-                </div>
+                <h3 className="font-display text-[17px] font-semibold text-[#161513]">
+                  {finishingStage.title}
+                </h3>
                 <p className="mt-2 text-[14.5px] leading-[1.62] text-[#4B463F]">
                   {finishingStage.summary}
                 </p>
@@ -87,10 +78,7 @@ export function ApplicationsSection() {
                 </div>
               </div>
               <div className="sm:col-span-7">
-                <p className="text-[12px] font-medium text-[#845F2B]">
-                  {polishingStage.focusArea}
-                </p>
-                <h3 className="mt-1 font-display text-[17.5px] font-semibold text-[#161513]">
+                <h3 className="font-display text-[17.5px] font-semibold text-[#161513]">
                   {polishingStage.title}
                 </h3>
                 <p className="mt-2 text-[14.5px] leading-[1.62] text-[#4B463F]">
@@ -116,10 +104,7 @@ export function ApplicationsSection() {
                 </div>
               </div>
               <div className="sm:col-span-7">
-                <p className="text-[12px] font-medium text-[#845F2B]">
-                  {buffingStage.focusArea}
-                </p>
-                <h3 className="mt-1 font-display text-[17.5px] font-semibold text-[#161513]">
+                <h3 className="font-display text-[17.5px] font-semibold text-[#161513]">
                   {buffingStage.title}
                 </h3>
                 <p className="mt-2 text-[14.5px] leading-[1.62] text-[#4B463F]">

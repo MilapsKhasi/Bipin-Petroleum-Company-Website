@@ -132,6 +132,22 @@ export const CONTACT_IMAGE = {
   alt: 'Sealed industrial oil drums on pallets alongside stacked solid brass rods in an orderly dispatch bay',
 };
 
+export const OIL_CATEGORY_POSTER = {
+  src: '/assets/aistudio/WhatsApp_Image_2026-12-01_at_9.30.31_PM_5afc6811.jpeg',
+  webpSrc: '/assets/optimized/oil-distributor-poster.webp',
+  width: 1200,
+  height: 800,
+  alt: 'Bipin Petroleum Co. Jamnagar — Authorised Distributor for MAK Lubricants, SERVO Lubricants, Mobil, HP, and Gowel Chemical',
+};
+
+export const BRASS_CATEGORY_POSTER = {
+  src: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.29.06_AM_c066fe19.jpeg',
+  webpSrc: '/assets/optimized/brass-components-banner.webp',
+  width: 1200,
+  height: 800,
+  alt: 'S.S. Screw — Stainless Steel Screws (SS 304 / SS 316) for industrial and commercial use: anti-corrosion, high strength, premium quality, wide range',
+};
+
 export const PRODUCT_CATEGORIES: { id: ProductCategory; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'oil-products', label: 'Oil Products' },
