@@ -43,7 +43,7 @@ export const COMPANY_INFO = {
   parentGroup: 'Mehta Group of Companies',
   parentShort: 'MEHTA',
   parentSub: 'GROUP OF COMPANIES',
-  email: 'bhushanmehta1992@gmail.com',
+  email: 'bipinpetco@gmail.com',
   phoneDisplay: '+91 70160 99583',
   phoneHref: 'tel:+917016099583',
   whatsappHref: 'https://wa.me/917016099583',
